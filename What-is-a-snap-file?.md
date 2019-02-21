@@ -5,6 +5,6 @@ snap (Single-Nucleus Accessibility Profiles) file is a hierarchically structured
 * AM session contains cell-by-bin matrices of different resolutions (or bin sizes).
 * PM session contains cell-by-peak count matrix. PM session contains cell-by-gene count matrix.
 * FM session contains all usable fragments for each cell. Fragments are indexed for fast search.
-Detailed information about snap file can be found here (https://github.com/r3fang/SnapTools/blob/master/docs/snap_format.docx).
+Detailed information about snap file can be found [here](https://github.com/r3fang/SnapTools/blob/master/docs/snap_format.docx).
 
 
