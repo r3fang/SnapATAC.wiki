@@ -11,6 +11,20 @@ AAACTACCAGAAAGACGCAGTT:7001113:968:HMYT2BCX2:1:1215:20520:88475	141	*	0	0	*	*	0	
 AAACTACCAGAAAGACGCAGTT:7001113:968:HMYT2BCX2:1:2201:20009:41468	77	*	0	0	*	*	0	0CGGTGCCCCTGTCCTGTTCGTGCCCACCGTCTCCGCCTCAGATGTGTATA	DDD@D/D<DHIHEHCCF1<<CCCGH?GHI1C1DHIII0<1D1<111<1<1	AS:i:0	XS:i:0
 AAACTACCAGAAAGACGCAGTT:7001113:968:HMYT2BCX2:1:2201:20009:41468	141	*	0	0	*	*	0	0GAGCGAGGGCGGCAGAGGCAGGGGGAGGAGACCCGGTGGCCCGGCAGGCT	0<00</<//<//<//111000/<</</<0<1<1<//<<0<DCC/<///<D	AS:i:0	XS:i:0
 
+$ snaptools snap-pre  \
+	--input-file=demo.bam  \
+	--output-snap=demo.snap  \
+	--genome-name=mm10  \
+	--genome-size=mm10.chrom.sizes  \
+	--min-mapq=30  \
+	--min-flen=0  \
+	--max-flen=1000  \
+	--keep-chrm=TRUE  \
+	--keep-single=TRUE  \
+	--keep-secondary=False  \
+	--overwrite=True  \
+	--min-cov=100  \
+	--verbose=True
 ```
 
 for `bed` file, the barcode should be the 4th column:
@@ -24,6 +38,21 @@ chr10	93276785	93276892	AACGAGAGCTAAAGACGCAGTT
 chr2	128601366	128601634	AACGAGAGCTAAAGCGCATGCT
 chr16	62129428	62129661	AACGAGAGCTAACAACCTTCTG
 chr8	84946184	84946369	AACGAGAGCTAACAACCTTCTG
+
+$ snaptools snap-pre  \
+	--input-file=demo.bed.gz  \
+	--output-snap=demo.snap  \
+	--genome-name=mm10  \
+	--genome-size=mm10.chrom.sizes  \
+	--min-mapq=30  \
+	--min-flen=0  \
+	--max-flen=1000  \
+	--keep-chrm=TRUE  \
+	--keep-single=TRUE  \
+	--keep-secondary=False  \
+	--overwrite=True  \
+	--min-cov=100  \
+	--verbose=True
 ```
 
 
