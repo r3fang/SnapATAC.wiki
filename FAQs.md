@@ -1,3 +1,27 @@
+## How to install snaptools step by step?
+There are two ways of installing SnapTools now, snaptools will be available on Anaconda very soon.
+
+1. Install from PyPi
+```bash
+$ pip install snaptools==1.2.5
+```
+
+2. Install from source
+```bash
+$ git clone https://github.com/r3fang/snaptools.git
+$ cd snaptools
+$ pip install -e . --user
+$ ./bin/snaptools
+```
+
+However, you may find the installation failed on MAC OS system because neither of the methods successfully installed dependency `pysam` and `pybedtools`. This seems to be a general problem for these two packages on MAC OS. To solve this issue, we recommend to pre-install these two packages and the best way off course is through anaconda
+
+```bash
+$ conda install -c bioconda pysam 
+$ conda install -c bioconda pybedtools 
+$ pip install snaptools==1.2.5
+```
+
 ## What is a snap file?
 snap (Single-Nucleus Accessibility Profiles) file is a hierarchically structured hdf5 file that is specially designed for storing single nucleus ATAC-seq datasets. A snap file (version 4) contains the following sessions: header (HD), cell-by-bin accessibility matrix (AM), cell-by-peak matrix (PM), cell-by-gene matrix (GM), barcode (BD) and fragment (FM).
 
