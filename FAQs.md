@@ -33,7 +33,7 @@ $ cat Library1_1_L001_R1_001.fastq.gz Library1_2_L001_R1_001.fastq.gz > Library1
 $ cat Library1_1_L001_R3_001.fastq.gz Library1_2_L001_R3_001.fastq.gz > Library1_L001_R3_001.fastq.gz
 ```
 
-Four, run the rest of the pipeline using `atac_v1_pbmc_5k_S1_L001_R1_001.fastq.dex.gz` and `atac_v1_pbmc_5k_S1_L001_R3_001.fastq.dex.gz`.
+Four, run the rest of the pipeline using `Library1_L001_R1_001.fastq.dex.gz` and `Library1_L001_R3_001.fastq.dex.gz`.
 
 **Case 2**
 ![case2](https://support.10xgenomics.com/img/cellranger-atac-workflows/mkfastq_1.png)
