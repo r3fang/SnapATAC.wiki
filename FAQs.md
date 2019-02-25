@@ -1,5 +1,6 @@
 ## How to run snaptools on 10X dataset?
-![10X](https://github.com/r3fang/SnapATAC/blob/master/examples/10X_2018/10X_workflow.png)
+**Case 1**
+![10X](https://support.10xgenomics.com/img/cellranger-atac-workflows/mkfastq_1.png)
 
 First run `cellranger-atac mkfastq` to generate the following demultiplexed fastq files:
 
