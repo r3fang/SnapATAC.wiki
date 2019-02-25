@@ -1,3 +1,31 @@
+## How to run snaptools on 10X dataset?
+![10X](https://github.com/r3fang/SnapATAC/blob/master/examples/10X_2018/10X_workflow.png)
+
+First run `cellranger-atac mkfastq` to generate the following demultiplexed fastq files:
+
+```bash
+-rwx---r-x 1 r3fang ren-group   861330601 Oct 10 19:18 atac_v1_pbmc_5k_S1_L001_I1_001.fastq.gz
+-rwx---r-x 1 r3fang ren-group  3503435541 Oct 10 19:18 atac_v1_pbmc_5k_S1_L001_R1_001.fastq.gz
+-rwx---r-x 1 r3fang ren-group  2082606972 Oct 10 19:18 atac_v1_pbmc_5k_S1_L001_R2_001.fastq.gz
+-rwx---r-x 1 r3fang ren-group  3509237085 Oct 10 19:18 atac_v1_pbmc_5k_S1_L001_R3_001.fastq.gz
+```
+
+Second, for each library recognize that R1 and R3 are the sequencing reads, and I1 is 16bp i5 (10x Barcode), and R2 is i7 (sample index). 
+
+Third, `snaptools` provide a module `dex-fastq` to integrate the 10X barcode into the read name.
+
+```bash
+$ snaptools dex-fastq \
+    --input-fastq=atac_v1_pbmc_5k_S1_L001_R1_001.fastq.gz \
+    --output-fastq=atac_v1_pbmc_5k_S1_L001_R1_001.fastq.dex.gz \ 
+    --index-fastq-list atac_v1_pbmc_5k_S1_L001_I1_001.fastq.gz
+
+$ snaptools dex-fastq \
+    --input-fastq=atac_v1_pbmc_5k_S1_L001_R3_001.fastq.gz \
+    --output-fastq=atac_v1_pbmc_5k_S1_L001_R3_001.fastq.dex.gz \ 
+    --index-fastq-list atac_v1_pbmc_5k_S1_L001_I1_001.fastq.gz
+```
+
 ## How to install snaptools step by step?
 There are two ways of installing SnapTools now, snaptools will be available on Anaconda very soon.
 
