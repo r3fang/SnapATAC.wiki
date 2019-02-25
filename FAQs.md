@@ -3,30 +3,57 @@
 
 First run `cellranger-atac mkfastq` to generate the following demultiplexed fastq files:
 
-```bash
--rwx---r-x 1 r3fang ren-group   861330601 Oct 10 19:18 atac_v1_pbmc_5k_S1_L001_I1_001.fastq.gz
--rwx---r-x 1 r3fang ren-group  3503435541 Oct 10 19:18 atac_v1_pbmc_5k_S1_L001_R1_001.fastq.gz
--rwx---r-x 1 r3fang ren-group  2082606972 Oct 10 19:18 atac_v1_pbmc_5k_S1_L001_R2_001.fastq.gz
--rwx---r-x 1 r3fang ren-group  3509237085 Oct 10 19:18 atac_v1_pbmc_5k_S1_L001_R3_001.fastq.gz
-```
-
 Second, for each library recognize that R1 and R3 are the sequencing reads, and I1 is 16bp i5 (10x Barcode), and R2 is i7 (sample index). 
 
 Third, `snaptools` provide a module `dex-fastq` to integrate the 10X barcode into the read name.
 
 ```bash
 $ snaptools dex-fastq \
-    --input-fastq=atac_v1_pbmc_5k_S1_L001_R1_001.fastq.gz \
-    --output-fastq=atac_v1_pbmc_5k_S1_L001_R1_001.fastq.dex.gz \ 
-    --index-fastq-list atac_v1_pbmc_5k_S1_L001_I1_001.fastq.gz
+    --input-fastq=Library1_1_L001_R1_001.fastq.gz \
+    --output-fastq=Library1_1_L001_R1_001.dex.fastq.gz \ 
+    --index-fastq-list Library1_1_L001_I1_001.fastq.gz
 
 $ snaptools dex-fastq \
-    --input-fastq=atac_v1_pbmc_5k_S1_L001_R3_001.fastq.gz \
-    --output-fastq=atac_v1_pbmc_5k_S1_L001_R3_001.fastq.dex.gz \ 
-    --index-fastq-list atac_v1_pbmc_5k_S1_L001_I1_001.fastq.gz
+    --input-fastq=Library1_1_L001_R3_001.fastq.gz \
+    --output-fastq=Library1_1_L001_R3_001.dex.fastq.gz \ 
+    --index-fastq-list Library1_1_L001_I1_001.fastq.gz
+
+$ snaptools dex-fastq \
+    --input-fastq=Library1_2_L001_R1_001.fastq.gz \
+    --output-fastq=Library1_2_L001_R1_001.dex.fastq.gz \ 
+    --index-fastq-list Library1_2_L001_I1_001.fastq.gz
+
+$ snaptools dex-fastq \
+    --input-fastq=Library1_2_L001_R3_001.fastq.gz \
+    --output-fastq=Library1_2_L001_R3_001.dex.fastq.gz \ 
+    --index-fastq-list Library1_2_L001_I1_001.fastq.gz
+
+# combine these two library
+$ cat Library1_1_L001_R1_001.fastq.gz Library1_2_L001_R1_001.fastq.gz > Library1_L001_R1_001.fastq.gz
+$ cat Library1_1_L001_R3_001.fastq.gz Library1_2_L001_R3_001.fastq.gz > Library1_L001_R3_001.fastq.gz
 ```
 
 Four, run the rest of the pipeline using `atac_v1_pbmc_5k_S1_L001_R1_001.fastq.dex.gz` and `atac_v1_pbmc_5k_S1_L001_R3_001.fastq.dex.gz`.
+
+**Case 2**
+![case2](https://support.10xgenomics.com/img/cellranger-atac-workflows/mkfastq_1.png)
+
+In this example, we have two 10x libraries (each processed through a separate Chromium chip channel) that are multiplexed on a single flow-cell. Note that after running `cellranger-atac mkfastq`, we run a separate instance of the pipeline on each library as shown in above figure.
+
+Next, for each library integrate the barcode into the read name separately:
+
+```bash
+$ snaptools dex-fastq \
+    --input-fastq=Library1_S1_L001_R1_001.fastq.gz \
+    --output-fastq=Library1_S1_L001_R1_001.dex.fastq.gz \ 
+    --index-fastq-list Library1_S1_L001_I1_001.fastq.gz
+
+$ snaptools dex-fastq \
+    --input-fastq=Library1_S1_L001_R3_001.fastq.gz \
+    --output-fastq=Library1_S1_L001_R3_001.dex.fastq.gz \ 
+    --index-fastq-list Library1_S1_L001_I1_001.fastq.gz
+```
+
 
 ## How to install snaptools step by step?
 There are two ways of installing SnapTools now, snaptools will be available on Anaconda very soon.
