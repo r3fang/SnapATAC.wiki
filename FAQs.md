@@ -55,6 +55,8 @@ $ snaptools dex-fastq \
     --index-fastq-list Library1_S1_L001_I1_001.fastq.gz
 ```
 
+Four, run the rest of the pipeline using `Library1_S1_L001_R1_001.fastq.dex.gz` and `Library1_S1_L001_R3_001.fastq.dex.gz`.
+
 
 ## How to install snaptools step by step?
 There are two ways of installing SnapTools now, snaptools will be available on Anaconda very soon.
