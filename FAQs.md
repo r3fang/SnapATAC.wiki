@@ -168,31 +168,6 @@ $ snaptools dex-fastq \
 
 Four, run the rest of the pipeline using `Library1_S1_L001_R1_001.fastq.dex.gz` and `Library1_S1_L001_R3_001.fastq.dex.gz`.
 
-
-## How to install snaptools step by step?
-There are two ways of installing SnapTools now, snaptools will be available on Anaconda very soon.
-
-1. Install from PyPi
-```bash
-$ pip install snaptools==1.2.5
-```
-
-2. Install from source
-```bash
-$ git clone https://github.com/r3fang/snaptools.git
-$ cd snaptools
-$ pip install -e . --user
-$ ./bin/snaptools
-```
-
-However, you may find the installation failed on MAC OS system because neither of the methods successfully installed dependency `pysam` and `pybedtools`. This seems to be a general problem for these two packages on MAC OS. To solve this issue, we recommend to pre-install these two packages and the best way off course is through anaconda
-
-```bash
-$ conda install -c bioconda pysam 
-$ conda install -c bioconda pybedtools 
-$ pip install snaptools==1.2.5
-```
-
 ## <a name="bam_snap"></a>How to create a snap file from bam or bed file?
 In many cases, you probably already have indexed the reference genome and finished the alignments. In this case, you can skip the first two steps and directly jump to `snaptools pre` which takes name-sorted `bam` or `bed` file as input. Highly recommend to use unfiltered alignment file as input. 
 
