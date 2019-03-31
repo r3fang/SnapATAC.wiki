@@ -1,4 +1,21 @@
-## How to create CEMBA180306_2B.snap?
+## Table of Contents
+
+- [What is a snap file?](#whatissnap)
+- [How to create CEMBA180306_2B.snap?](#CEMBA_snap)
+- [How to create snap file for 10X dataset?](#10X_snap)
+- [How to create snap file from bam or bed file?](#bam_snap)
+
+## <a name="whatissnap"></a>What is a snap file?
+snap (Single-Nucleus Accessibility Profiles) file is a hierarchically structured hdf5 file that is specially designed for storing single nucleus ATAC-seq datasets. A snap file (version 4) contains the following sessions: header (HD), cell-by-bin accessibility matrix (AM), cell-by-peak matrix (PM), cell-by-gene matrix (GM), barcode (BD) and fragment (FM).
+
+* HD session contains snap-file version, created date, alignment and reference genome information.
+* BD session contains all unique barcodes and corresponding meta data.
+* AM session contains cell-by-bin matrices of different resolutions (or bin sizes).
+* PM session contains cell-by-peak count matrix. PM session contains cell-by-gene count matrix.
+* FM session contains all usable fragments for each cell. Fragments are indexed for fast search.
+Detailed information about snap file can be found [here](https://github.com/r3fang/SnapTools/blob/master/docs/snap_format.docx).
+
+## <a name="CEMBA_snap"></a>How to create CEMBA180306_2B.snap?
 **Step 1. Barcode demultiplexing**.         
 We first de-multicomplex FASTQ file by adding the barcode to the beginning of each read in the following format: "@" + "barcode" + ":" + "read_name". Below is one example of demultiplexed fastq file. Because barcode design can be very different between experiments and platforms, we decide not to include this part in the current analysis pipline. However, this can be easily implemented by `awk` or `python` script. Here download demo dataset from MOs. ([How to run snaptools on 10X dataset?](https://github.com/r3fang/SnapATAC/wiki/FAQs))
 
@@ -91,7 +108,8 @@ $ snaptools snap-add-gmat	\
 	--verbose=True
 ```
 
-## How to run snaptools on 10X dataset?
+## <a name="10X_snap"></a>How to create snap file from 10X dataset?
+
 **Case 1**
 ![case1](https://support.10xgenomics.com/img/cellranger-atac-workflows/mkfastq_2.png)
 
@@ -175,17 +193,7 @@ $ conda install -c bioconda pybedtools
 $ pip install snaptools==1.2.5
 ```
 
-## What is a snap file?
-snap (Single-Nucleus Accessibility Profiles) file is a hierarchically structured hdf5 file that is specially designed for storing single nucleus ATAC-seq datasets. A snap file (version 4) contains the following sessions: header (HD), cell-by-bin accessibility matrix (AM), cell-by-peak matrix (PM), cell-by-gene matrix (GM), barcode (BD) and fragment (FM).
-
-* HD session contains snap-file version, created date, alignment and reference genome information.
-* BD session contains all unique barcodes and corresponding meta data.
-* AM session contains cell-by-bin matrices of different resolutions (or bin sizes).
-* PM session contains cell-by-peak count matrix. PM session contains cell-by-gene count matrix.
-* FM session contains all usable fragments for each cell. Fragments are indexed for fast search.
-Detailed information about snap file can be found [here](https://github.com/r3fang/SnapTools/blob/master/docs/snap_format.docx).
-
-## How to start from alignment file?
+## <a name="bam_snap"></a>How to create a snap file from bam or bed file?
 In many cases, you probably already have indexed the reference genome and finished the alignments. In this case, you can skip the first two steps and directly jump to `snaptools pre` which takes name-sorted `bam` or `bed` file as input. Highly recommend to use unfiltered alignment file as input. 
 
 For `bam` file, the cell barcodes need to be integrated into the read name as below:
