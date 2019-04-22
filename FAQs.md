@@ -4,6 +4,7 @@
 - [How to create CEMBA180306_2B.snap?](#CEMBA_snap)
 - [How to create snap file for 10X dataset?](#10X_snap)
 - [How to create snap file from bam or bed file?](#bam_snap)
+- [How to group reads?](#group_reads)
 
 ## <a name="whatissnap"></a>What is a snap file?
 snap (Single-Nucleus Accessibility Profiles) file is a hierarchically structured hdf5 file that is specially designed for storing single nucleus ATAC-seq datasets. A snap file (version 4) contains the following sessions: header (HD), cell-by-bin accessibility matrix (AM), cell-by-peak matrix (PM), cell-by-gene matrix (GM), barcode (BD) and fragment (FM).
@@ -225,4 +226,32 @@ $ snaptools snap-pre  \
 	--verbose=True
 ```
 
+## <a name="group_reads"></a>How to group reads?
+
+Group reads from one cell `ATACAGCCTCGC` in snap file `sample1.snap`.
+
+```
+library(SnapATAC);
+snap_files = "sample1.snap";
+barcode_sel = "ATACAGCCTCGC";
+reads.gr = extractReads(barcode_sel, snap_files);
+```
+
+Group reads from multiple barcodes in one snap file.
+
+```
+library(SnapATAC);
+barcode_sel = c("ATACAGCCTCGC", "ATACAGCCTCGG")
+snap_files = rep("sample1.snap", 2);
+reads.gr = extractReads(barcode_sel, snap_files);
+```
+
+Group reads from multiple barcodes and multiple snap files.
+
+```
+library(SnapATAC);
+barcode_sel = rep("ATACAGCCTCGC", 2);
+snap_files = c("sample1.snap", "sample2.snap");
+reads.gr = extractReads(barcode_sel, snap_files);
+```
 
