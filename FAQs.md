@@ -1,7 +1,7 @@
 ## Table of Contents
 
 - [What is a snap file?](#whatissnap)
-- [How to create CEMBA180306_2B.snap?](#CEMBA_snap)
+- [How to create a snap file from fastq file?](#CEMBA_snap)
 - [How to create snap file for 10X fastq file?](#10X_snap)
 - [Can I run SnapATAC with CellRanger output?](#cellranger_output)
 - [How to create snap file from bam or bed file?](#bam_snap)
@@ -18,7 +18,7 @@ Detailed information about snap file can be found [here](https://github.com/r3fa
 
 ## <a name="CEMBA_snap"></a>How to create CEMBA180306_2B.snap?
 **Step 1. Barcode demultiplexing**.         
-We first de-multicomplex FASTQ file by adding the barcode to the beginning of each read in the following format: "@" + "barcode" + ":" + "read_name". Below is one example of demultiplexed fastq file. Because barcode design can be very different between experiments and platforms, we decide not to include this part in the current analysis pipline. However, this can be easily implemented by `awk` or `python` script. Here download demo dataset from MOs. ([How to run snaptools on 10X dataset?](https://github.com/r3fang/SnapATAC/wiki/FAQs))
+We first de-multicomplex FASTQ file by adding the barcode to the beginning of each read in the following format: "@" + "barcode" + ":" + "read_name". Below is one example of demultiplexed fastq file. Because barcode design can be very different between experiments and platforms, we decide not to include this part in the current analysis pipline. However, this can be easily implemented by `awk` or `python` script.
 
 ```bash
 $ wget http://renlab.sdsc.edu/r3fang/share/Fang_2019/MOs_snATAC/fastq/CEMBA180306_2B.demultiplexed.R1.fastq.gz
@@ -73,6 +73,7 @@ $ snaptools align-paired-end  \
 After alignment, we convert pair-end reads into fragments and for each fragment we check the following attributes: 1) mapping quality score MAPQ; 2) whether two ends are appropriately paired according to the alignment flag; 3) fragment length. We only keep those fragments that are 1) properly paired; 2) whose MAPQ is greater than 30 (`--min-mapq`); 3) with fragment length less than 1000bp (`--max-flen`). Because the reads have been sorted based on the barcodes (integrated into read names), fragments belonging to the same barcode are naturally grouped together which allows for removing PCR duplicates separately. After alignment and filtration, we generated a snap-format (Single-Nucleus Accessibility Profiles) file that contains meta data, cell-by-bin count matrices, cell-by-peak count matrix. Detailed information about snap file can be found in [here](https://github.com/r3fang/SnapTools/blob/master/docs/snap_format.docx). In the below example, barcodes of fragments less than 100 `--min-cov=100` are filtered in order to speed up the process and save memory. 
 
 ```bash
+$ fetchChromSizes mm10 > mm10.gs
 $ snaptools snap-pre  \
 	--input-file=CEMBA180306_2B.bam  \
 	--output-snap=CEMBA180306_2B.snap  \
@@ -82,8 +83,8 @@ $ snaptools snap-pre  \
 	--min-flen=0  \
 	--max-flen=1000  \
 	--keep-chrm=TRUE  \
-	--keep-single=TRUE  \
-	--keep-secondary=False  \
+	--keep-single=FALSE  \
+	--keep-secondary=FALSE  \
 	--overwrite=True  \
 	--min-cov=100  \
 	--verbose=True
