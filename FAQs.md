@@ -174,7 +174,7 @@ Four, run the rest of the pipeline using `Library1_S1_L001_R1_001.fastq.dex.gz` 
 
 Yes. There are two entry points
 
-1) use the position sorted bam file.
+1) use the position sorted bam file (recommanded).
 
 ```bash
 $ samtools view atac_v1_adult_brain_fresh_5k.bam
@@ -211,7 +211,7 @@ $ snaptools snap-pre  \
 	--verbose=True
 ```
 
-2) use the fragment tsv file.
+2) use the fragment tsv file. Fragment file is already filtered, this will disable snaptools to generate quality control metrics.
 
 ```bash
 # decompress the gz file
