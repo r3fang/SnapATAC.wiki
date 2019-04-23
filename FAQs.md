@@ -170,7 +170,7 @@ $ snaptools dex-fastq \
 
 Four, run the rest of the pipeline using `Library1_S1_L001_R1_001.fastq.dex.gz` and `Library1_S1_L001_R3_001.fastq.dex.gz`.
 
-## <a name="cellranger_outcome"></a>Can I run SnapATAC with CellRanger outcome?
+## <a name="cellranger_output"></a>Can I run SnapATAC with CellRanger outcome?
 
 Yes. There are two entry points
 
