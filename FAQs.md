@@ -3,6 +3,7 @@
 - [What is a snap file?](#whatissnap)
 - [How to create CEMBA180306_2B.snap?](#CEMBA_snap)
 - [How to create snap file for 10X dataset?](#10X_snap)
+- [If I already ran CellRanger, can I run SnapATAC using 10X CellRanger output?](#cellranger_output)
 - [How to create snap file from bam or bed file?](#bam_snap)
 - [How to group reads?](#group_reads)
 
@@ -168,6 +169,37 @@ $ snaptools dex-fastq \
 ```
 
 Four, run the rest of the pipeline using `Library1_S1_L001_R1_001.fastq.dex.gz` and `Library1_S1_L001_R3_001.fastq.dex.gz`.
+
+## <a name="cellranger_outcome"></a>Can I run SnapATAC with CellRanger outcome?
+
+Yes. There are two entry points
+
+1) use the fragment tsv file. For example, for `atac_v1_adult_brain_fresh_5k_fragments.tsv.gz`
+
+```bash
+# decompress the gz file
+> gunzip atac_v1_adult_brain_fresh_5k_fragments.tsv.gz
+# sort the tsv file using the 4th column (barcode column)
+$ sort -k14,4 atac_v1_adult_brain_fresh_5k_fragments.tsv > atac_v1_adult_brain_fresh_5k_fragments.bed
+# compress the bed file 
+$ gzip atac_v1_adult_brain_fresh_5k_fragments.bed
+# run snap files using the bed file
+$ snaptools snap-pre  \
+	--input-file=atac_v1_adult_brain_fresh_5k_fragments.bed.gz  \
+	--output-snap=atac_v1_adult_brain_fresh_5k.snap  \
+	--genome-name=mm10  \
+	--genome-size=mm10.chrom.sizes  \
+	--min-mapq=30  \
+	--min-flen=50  \
+	--max-flen=1000  \
+	--keep-chrm=TRUE  \
+	--keep-single=FALSE  \
+	--keep-secondary=False  \
+	--overwrite=True  \
+	--max-num=20000  \
+	--min-cov=500  \
+	--verbose=True
+```
 
 ## <a name="bam_snap"></a>How to create a snap file from bam or bed file?
 In many cases, you probably already have indexed the reference genome and finished the alignments. In this case, you can skip the first two steps and directly jump to `snaptools pre` which takes name-sorted `bam` or `bed` file as input. Highly recommend to use unfiltered alignment file as input. 
