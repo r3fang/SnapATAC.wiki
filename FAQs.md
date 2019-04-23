@@ -100,16 +100,6 @@ $ snaptools snap-add-bmat	\
 	--verbose=True
 ```
 
-**Step 6. Cell-by-gene matrix (snaptools)**.      
-We next create the cell-by-gene count matrix which is later used for cluster annotation.
-
-```bash
-$ snaptools snap-add-gmat	\
-	--snap-file=CEMBA180306_2B.snap	\
-	--gene-file=gencode.vM16.gene.bed	\
-	--verbose=True
-```
-
 ## <a name="10X_snap"></a>How to create snap file from 10X dataset?
 
 **Case 1**
