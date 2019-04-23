@@ -37,7 +37,7 @@ DDDDDIIIIHIIGHHHIIIHIIIIIIHHIIIIIIIIIIIIIIIIIIIIII
 ```
 
 **Step 2. Index reference genome (snaptools)**.       
-Index the reference genome before alignment ([see FAQs how to start from alignment file](https://github.com/r3fang/SnapATAC/wiki/FAQs)). Here we show how to index the genome using BWA. User can switch to other aligner by `--aligner` tag, currently snaptools supports `bwa`, `bowtie2` and `minimap2`. User also needs to specify the folder that stores the aligner executable binary file. For instance, if `bwa` is installed under `/opt/biotools/bwa/bin/bwa`, set `--path-to-aligner=/opt/biotools/bwa/bin/`.
+Index the reference genome before alignment. Here we show how to index the genome using BWA. User can switch to other aligner by `--aligner` tag, currently snaptools supports `bwa`, `bowtie2` and `minimap2`. User also needs to specify the folder that stores the aligner executable binary file. For instance, if `bwa` is installed under `/opt/biotools/bwa/bin/bwa`, set `--path-to-aligner=/opt/biotools/bwa/bin/`.
 
 ```bash
 $ which bwa
