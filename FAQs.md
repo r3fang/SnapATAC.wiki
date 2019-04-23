@@ -3,7 +3,7 @@
 - [What is a snap file?](#whatissnap)
 - [How to create CEMBA180306_2B.snap?](#CEMBA_snap)
 - [How to create snap file for 10X dataset?](#10X_snap)
-- [If I already ran CellRanger, can I run SnapATAC using 10X CellRanger output?](#cellranger_output)
+- [Can I run SnapATAC with CellRanger output?](#cellranger_output)
 - [How to create snap file from bam or bed file?](#bam_snap)
 - [How to group reads?](#group_reads)
 
