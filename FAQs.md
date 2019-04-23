@@ -5,6 +5,7 @@
 - [How to create snap file for 10X fastq file?](#10X_snap)
 - [Can I run SnapATAC with CellRanger output?](#cellranger_output)
 - [How to create snap file from bam or bed file?](#bam_snap)
+- [How to group reads from any subset of cells?](#group_reads)
 
 ## <a name="whatissnap"></a>What is a snap file?
 snap (Single-Nucleus Accessibility Profiles) file is a hierarchically structured hdf5 file that is specially designed for storing single nucleus ATAC-seq datasets. A snap file (version 4) contains the following sessions: header (HD), cell-by-bin accessibility matrix (AM), cell-by-peak matrix (PM), cell-by-gene matrix (GM), barcode (BD) and fragment (FM).
