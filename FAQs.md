@@ -16,7 +16,7 @@ snap (Single-Nucleus Accessibility Profiles) file is a hierarchically structured
 * FM session contains all usable fragments for each cell. Fragments are indexed for fast search.
 Detailed information about snap file can be found [here](https://github.com/r3fang/SnapTools/blob/master/docs/snap_format.docx).
 
-## <a name="CEMBA_snap"></a>How to create CEMBA180306_2B.snap?
+## <a name="CEMBA_snap"></a>How to create a snap file from fastq file?
 **Step 1. Barcode demultiplexing**.         
 We first de-multicomplex FASTQ file by adding the barcode to the beginning of each read in the following format: "@" + "barcode" + ":" + "read_name". Below is one example of demultiplexed fastq file. Because barcode design can be very different between experiments and platforms, we decide not to include this part in the current analysis pipline. However, this can be easily implemented by `awk` or `python` script.
 
