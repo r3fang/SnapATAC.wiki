@@ -5,6 +5,7 @@
 - [How to create snap file for 10X fastq file?](#10X_snap)
 - [Can I run SnapATAC with CellRanger output?](#cellranger_output)
 - [How to create snap file from bam or bed file?](#bam_snap)
+- [How to analyze multiple samples together?](#multi_snap)
 - [How to group reads from any subset of cells?](#group_reads)
 
 ## <a name="whatissnap"></a>What is a snap file?
@@ -314,4 +315,21 @@ barcode_sel = rep("ATACAGCCTCGC", 2);
 snap_files = c("sample1.snap", "sample2.snap");
 reads.gr = extractReads(barcode_sel, snap_files);
 ```
+
+## <a name="multi_snap"></a>How to analyze multiple samples together?
+Because SnapATAC cluster cells using cell-by-bin matrix which makes it easy to combine multiple samples and perform comparative analysis. Here we are analyzing two samples (PBMC_5K and PBMC_10) together as an example.
+
+```R
+$ R
+> library(SnapATAC);
+> system("wget http://renlab.sdsc.edu/r3fang/share/Fang_2019/published_scATAC/atac_v1_pbmc_10k_fastqs/atac_v1_pbmc_10k.snap");
+> system("wget http://renlab.sdsc.edu/r3fang/share/Fang_2019/published_scATAC/atac_v1_pbmc_5k_fastqs/atac_v1_pbmc_5k.snap");
+> file.list = c("atac_v1_pbmc_5k.snap", "atac_v1_pbmc_10k.snap");
+> sample.list = c("pbmc.5k", "pbmc.10k");
+> x.sp = createSnap(file=file.list, sample=sample.list);
+``` 
+
+`createSnap` will creates a snap object that contains both snap file name and corresponding barcodes from each file and automatically combines these two samples. **Note that there is no need to change the barcode**
+
+The rest of the analysis is the same as analyzing one sample. See the full example [here](https://github.com/r3fang/SnapATAC/blob/master/examples/10X_15k/10X_15k.md)
 
