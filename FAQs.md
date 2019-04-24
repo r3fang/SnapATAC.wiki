@@ -317,7 +317,7 @@ reads.gr = extractReads(barcode_sel, snap_files);
 ```
 
 ## <a name="multi_snap"></a>How to analyze multiple samples together?
-Because SnapATAC cluster cells using cell-by-bin matrix which makes it easy to combine multiple samples and perform comparative analysis. Here we are analyzing two samples (PBMC_5K and PBMC_10) together as an example.
+Because SnapATAC cluster cells using cell-by-bin matrix which makes it easy to combine multiple samples and perform comparative analysis. But it does require cell-by-bin matrix of the same bin size is created for all samples. Here we are analyzing two samples (PBMC_5K and PBMC_10K) together as an example.
 
 ```R
 $ R
