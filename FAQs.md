@@ -7,6 +7,7 @@
 - [How to create snap file from bam or bed file?](#bam_snap)
 - [How to analyze multiple samples together?](#multi_snap)
 - [How to group reads from any subset of cells?](#group_reads)
+- [How to choose the bin size?](#bin_size)
 
 ## <a name="whatissnap"></a>What is a snap file?
 snap (Single-Nucleus Accessibility Profiles) file is a hierarchically structured hdf5 file that is specially designed for storing single nucleus ATAC-seq datasets. A snap file (version 4) contains the following sessions: header (HD), cell-by-bin accessibility matrix (AM), cell-by-peak matrix (PM), cell-by-gene matrix (GM), barcode (BD) and fragment (FM).
@@ -332,4 +333,19 @@ $ R
 `createSnap` will creates a snap object that contains both snap file name and corresponding barcodes from each file and automatically combines these two samples. **Note that there is no need to change the barcode**
 
 The rest of the analysis is the same as analyzing one sample. See the full example [here](https://github.com/r3fang/SnapATAC/blob/master/examples/10X_15k/10X_15k.md)
+
+## <a name="bin_size"></a>How to choose bin size?
+SnapATAC clusters cells based on the cell-by-bin matrix, so how to choose the optimal bin size. Unfortunately, there is no absolute answer to this question. 
+
+On one hand, we find that the bin size within the range 5kb-50kb does not significantly change the clustering result (as shown in the below figure) while we did notice that a large bin size usually results in relatively lower number of clusters. The differences in clustering perhaps can be compensated by using Louvain clustering with smaller resolution. 
+
+![](images/bin_size_plot.png)
+
+The benefit for using large bin size is save of memory. This is especially useful for large dataset. Here is a subjective suggestion for choosing the bin size.
+
+ | # of cells  | bin size |   
+ |:------------------:|:-------------:|
+ | 0-50k  | 5kb |
+ | 50k-100k  | 10kb |
+ | 100k-1M  | 20kb-50kb |
 
