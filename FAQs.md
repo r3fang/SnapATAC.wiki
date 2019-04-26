@@ -339,7 +339,7 @@ SnapATAC clusters cells based on the cell-by-bin matrix, so how to choose the op
 
 On one hand, we find that the bin size within the range 5kb-50kb does not significantly change the clustering result (as shown in the below figure) while we did notice that a large bin size usually results in relatively lower number of clusters. The differences in clustering perhaps can be compensated by using Louvain clustering with smaller resolution. 
 
-![](images/bin_size_plot.png)
+![](https://github.com/r3fang/SnapATAC/blob/master/images/bin_size_plot.png)
 
 The benefit for using large bin size is save of memory. This is especially useful for large dataset. Here is a subjective suggestion for choosing the bin size.
 
