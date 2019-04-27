@@ -176,7 +176,13 @@ A00519:218:HJYFLDSXX:2:1216:26458:34976	99	chr1	3000138	60	50M	=	3000474	385	TGA
 The cell barcode is embedded in the tag `CB:Z:GGTTGCGAGCCGCAAA-1`, you can modify the bam file by add the cell barcode `GGTTGCGAGCCGCAAA-1` to the beginning of read
 
 ```
-GGTTGCGAGCCGCAAA-1:A00519:218:HJYFLDSXX:2:1216:26458:34976	99	chr1	3000138	60	50M	=	3000474	385	TGATGACTGCCTCTATTTCTTTAGGGGAAATGGGACTTTTAGTCCATGAA	FFFFFFFFFFFFFFFF,FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF	NM:i:0	MD:Z:50	MC:Z:49M	AS:i:50	XS:i:37	CR:Z:GGTTGCGAGCCGCAAA	CY:Z:FFFFFFFFFFFFFFFF	CB:Z:GGTTGCGAGCCGCAAA-1	BC:Z:AACGGTCA	QT:Z:FFFFFFFFGP:i:3000137	MP:i:3000522	MQ:i:40	RG:Z:atac_v1_adult_brain_fresh_5k:MissingLibrary:1:HJYFLDSXX:2
+# extract the header file
+samtools view atac_v1_adult_brain_fresh_5k_possorted_bam.bam -H > atac_v1_adult_brain_fresh_5k_possorted.header.sam
+
+# create a bam file with the barcode embedded into the read name
+cat <( cat atac_v1_adult_brain_fresh_5k_possorted.header.sam ) \
+<( paste -d ":" <( samtools view atac_v1_adult_brain_fresh_5k_possorted_bam.bam | cut -f 12- | tr "\t" "\n"  | grep  "^CB:Z:"  | cut -d ':' -f 3 ) <( samtools view atac_v1_adult_brain_fresh_5k_possorted_bam.bam )) \
+| samtools view -bS - > atac_v1_adult_brain_fresh_5k_possorted.bam
 ```
 Then sort the bam file by read name:
 
