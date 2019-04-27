@@ -170,7 +170,7 @@ Yes. There are two entry points
 1) use the position sorted bam file (recommanded).
 
 ```bash
-$ samtools view atac_v1_adult_brain_fresh_5k.bam
+$ samtools view atac_v1_adult_brain_fresh_5k_possorted_bam.bam
 A00519:218:HJYFLDSXX:2:1216:26458:34976	99	chr1	3000138	60	50M	=	3000474	385	TGATGACTGCCTCTATTTCTTTAGGGGAAATGGGACTTTTAGTCCATGAA	FFFFFFFFFFFFFFFF,FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF	NM:i:0	MD:Z:50	MC:Z:49M	AS:i:50	XS:i:37	CR:Z:GGTTGCGAGCCGCAAA	CY:Z:FFFFFFFFFFFFFFFF	CB:Z:GGTTGCGAGCCGCAAA-1	BC:Z:AACGGTCA	QT:Z:FFFFFFFFGP:i:3000137	MP:i:3000522	MQ:i:40	RG:Z:atac_v1_adult_brain_fresh_5k:MissingLibrary:1:HJYFLDSXX:2
 ```
 The cell barcode is embedded in the tag `CB:Z:GGTTGCGAGCCGCAAA-1`, you can modify the bam file by add the cell barcode `GGTTGCGAGCCGCAAA-1` to the beginning of read
@@ -182,12 +182,24 @@ samtools view atac_v1_adult_brain_fresh_5k_possorted_bam.bam -H > atac_v1_adult_
 # create a bam file with the barcode embedded into the read name
 cat <( cat atac_v1_adult_brain_fresh_5k_possorted.header.sam ) \
 <( paste -d ":" <( samtools view atac_v1_adult_brain_fresh_5k_possorted_bam.bam | cut -f 12- | tr "\t" "\n"  | grep  "^CB:Z:"  | cut -d ':' -f 3 ) <( samtools view atac_v1_adult_brain_fresh_5k_possorted_bam.bam )) \
-| samtools view -bS - > atac_v1_adult_brain_fresh_5k_possorted.bam
+| samtools view -bS - > atac_v1_adult_brain_fresh_5k_possorted.snap.bam
+
+samtools view atac_v1_adult_brain_fresh_5k_possorted.snap.bam | cut -f 1 | head 
+GGTTGCGAGCCGCAAA-1:A00519:218:HJYFLDSXX:2:1216:26458:34976
+GGTTGCGAGCCGCAAA-1:A00519:218:HJYFLDSXX:2:2256:23194:13823
+GGTTGCGAGCCGCAAA-1:A00519:218:HJYFLDSXX:2:2546:5258:31955
+CTCAGCTAGTGTCACT-1:A00519:218:HJYFLDSXX:1:2428:8648:18349
+CTCAGCTAGTGTCACT-1:A00519:218:HJYFLDSXX:1:2428:8648:18349
+GAAGTCTGTAACACTC-1:A00519:218:HJYFLDSXX:3:2546:14968:2331
+GAAGTCTGTAACACTC-1:A00519:218:HJYFLDSXX:3:2546:14705:2628
+GGTTGCGAGCCGCAAA-1:A00519:218:HJYFLDSXX:2:1216:26458:34976
+GGTTGCGAGCCGCAAA-1:A00519:218:HJYFLDSXX:2:2256:23194:13823
+GGTTGCGAGCCGCAAA-1:A00519:218:HJYFLDSXX:2:2546:5258:31955
 ```
 Then sort the bam file by read name:
 
 ```bash
-$ samtools sort -n -@ 10 -m 1G atac_v1_adult_brain_fresh_5k.snap.bam -o atac_v1_adult_brain_fresh_5k.snap.nsrt.bam
+$ samtools sort -n -@ 10 -m 1G atac_v1_adult_brain_fresh_5k_possorted.snap.bam -o atac_v1_adult_brain_fresh_5k.snap.nsrt.bam
 ```
 
 Then generate the snap file
@@ -208,6 +220,13 @@ $ snaptools snap-pre  \
 	--max-num=20000  \
 	--min-cov=500  \
 	--verbose=True
+```
+
+remove temporary files
+
+```
+rm atac_v1_adult_brain_fresh_5k.snap.snap.bam 
+rm atac_v1_adult_brain_fresh_5k_possorted.header.sam
 ```
 
 2) use the fragment tsv file. Fragment file is already filtered, this will disable snaptools to generate quality control metrics.
