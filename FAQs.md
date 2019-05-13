@@ -118,22 +118,22 @@ Third, `snaptools` provide a module `dex-fastq` to integrate the 10X barcode int
 $ snaptools dex-fastq \
     --input-fastq=Library1_1_L001_R1_001.fastq.gz \
     --output-fastq=Library1_1_L001_R1_001.dex.fastq.gz \ 
-    --index-fastq-list Library1_1_L001_I1_001.fastq.gz
+    --index-fastq-list Library1_1_L001_R2_001.fastq.gz
 
 $ snaptools dex-fastq \
     --input-fastq=Library1_1_L001_R3_001.fastq.gz \
     --output-fastq=Library1_1_L001_R3_001.dex.fastq.gz \ 
-    --index-fastq-list Library1_1_L001_I1_001.fastq.gz
+    --index-fastq-list Library1_1_L001_R2_001.fastq.gz
 
 $ snaptools dex-fastq \
     --input-fastq=Library1_2_L001_R1_001.fastq.gz \
     --output-fastq=Library1_2_L001_R1_001.dex.fastq.gz \ 
-    --index-fastq-list Library1_2_L001_I1_001.fastq.gz
+    --index-fastq-list Library1_2_L001_R2_001.fastq.gz
 
 $ snaptools dex-fastq \
     --input-fastq=Library1_2_L001_R3_001.fastq.gz \
     --output-fastq=Library1_2_L001_R3_001.dex.fastq.gz \ 
-    --index-fastq-list Library1_2_L001_I1_001.fastq.gz
+    --index-fastq-list Library1_2_L001_R2_001.fastq.gz
 
 # combine these two library
 $ cat Library1_1_L001_R1_001.fastq.gz Library1_2_L001_R1_001.fastq.gz > Library1_L001_R1_001.fastq.gz
@@ -153,12 +153,12 @@ Next, for each library integrate the barcode into the read name separately:
 $ snaptools dex-fastq \
     --input-fastq=Library1_S1_L001_R1_001.fastq.gz \
     --output-fastq=Library1_S1_L001_R1_001.dex.fastq.gz \ 
-    --index-fastq-list Library1_S1_L001_I1_001.fastq.gz
+    --index-fastq-list Library1_S1_L001_R2_001.fastq.gz
 
 $ snaptools dex-fastq \
     --input-fastq=Library1_S1_L001_R3_001.fastq.gz \
     --output-fastq=Library1_S1_L001_R3_001.dex.fastq.gz \ 
-    --index-fastq-list Library1_S1_L001_I1_001.fastq.gz
+    --index-fastq-list Library1_S1_L001_R2_001.fastq.gz
 ```
 
 Four, run the rest of the pipeline using `Library1_S1_L001_R1_001.fastq.dex.gz` and `Library1_S1_L001_R3_001.fastq.dex.gz`.
