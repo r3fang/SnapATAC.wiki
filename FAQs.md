@@ -235,7 +235,7 @@ rm atac_v1_adult_brain_fresh_5k_possorted.header.sam
 # decompress the gz file
 > gunzip atac_v1_adult_brain_fresh_5k_fragments.tsv.gz
 # sort the tsv file using the 4th column (barcode column)
-$ sort -k14,4 atac_v1_adult_brain_fresh_5k_fragments.tsv > atac_v1_adult_brain_fresh_5k_fragments.bed
+$ sort -k4,4 atac_v1_adult_brain_fresh_5k_fragments.tsv > atac_v1_adult_brain_fresh_5k_fragments.bed
 # compress the bed file 
 $ gzip atac_v1_adult_brain_fresh_5k_fragments.bed
 # run snap files using the bed file
